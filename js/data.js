@@ -20,8 +20,8 @@ const SITE = {
   primaryWhatsApp: "94771427773",
   phones: [
     { number: "0728 553376", label: { si: "ඇමතුම්", en: "Calls" } },
-    { number: "0771 427773", wa: "94771427773", label: { si: "WhatsApp", en: "WhatsApp" } },
-    { number: "0779 104413", wa: "94779104413", label: { si: "WhatsApp", en: "WhatsApp" } },
+    { number: "0771 427773", wa: "94771427773", label: { si: "වට්ස්ඇප්", en: "WhatsApp" } },
+    { number: "0779 104413", wa: "94779104413", label: { si: "වට්ස්ඇප්", en: "WhatsApp" } },
   ],
 };
 
@@ -40,16 +40,16 @@ const SUBJECTS = [
    හැම ගුරුවරයෙකුටම වෙනම profile පිටුවක් ඇත (teacher.html?id=N).
    නම් සහ ලබා ගත හැකි දින මෙතන සකසන්න. */
 const TEACHERS = [
-  { id: 1, name: "වරුණ රත්නායක", subject: "විද්‍යාව", subjectEn: "Science" },
-  { id: 2, name: "කැලුම් ජයවර්ධන", subject: "ඉංග්‍රීසි", subjectEn: "English" },
-  { id: 3, name: "බුද්ධිකා වීරසිංහ", subject: "ඉංග්‍රීසි", subjectEn: "English" },
-  { id: 4, name: "හේමන්ත රණසිංහ", subject: "ඉංග්‍රීසි", subjectEn: "English" },
-  { id: 5, name: "ගයාන් බණ්ඩාර", subject: "ව්‍යාපාරික හා ගිණුම්කරණ අධ්‍යයන", subjectEn: "Business & Accounting Studies" },
-  { id: 6, name: "තරිඳු කටුගම්පිටිය", subject: "ගණිතය", subjectEn: "Mathematics" },
-  { id: 7, name: "නාලක අත්තනායක", subject: "ගණිතය", subjectEn: "Mathematics" },
-  { id: 8, name: "ශෂින් වික්‍රමරත්න", subject: "ඉතිහාසය", subjectEn: "History" },
-  { id: 9, name: "උවිඳු ශ්‍රී", subject: "නර්තනය", subjectEn: "Dancing" },
-  { id: 10, name: "ඉසුරු කේ. ප්‍රේමසිංහ", subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය", subjectEn: "Information & Comm. Technology" },
+  { id: 1, name: "වරුණ රත්නායක", nameEn: "Varuna Rathnayake", subject: "විද්‍යාව", subjectEn: "Science" },
+  { id: 2, name: "කැලුම් ජයවර්ධන", nameEn: "Kalum Jayawardhana", subject: "ඉංග්‍රීසි", subjectEn: "English" },
+  { id: 3, name: "බුද්ධිකා වීරසිංහ", nameEn: "Buddhika Weerasinghe", subject: "ඉංග්‍රීසි", subjectEn: "English" },
+  { id: 4, name: "හේමන්ත රණසිංහ", nameEn: "Hemantha Ranasinghe", subject: "ඉංග්‍රීසි", subjectEn: "English" },
+  { id: 5, name: "ගයාන් බණ්ඩාර", nameEn: "Gayan Bandara", subject: "ව්‍යාපාරික හා ගිණුම්කරණ අධ්‍යයන", subjectEn: "Business & Accounting Studies" },
+  { id: 6, name: "තරිඳු කටුගම්පිටිය", nameEn: "Tharindu Katugampitiya", subject: "ගණිතය", subjectEn: "Mathematics" },
+  { id: 7, name: "නාලක අත්තනායක", nameEn: "Nalaka Atthanayake", subject: "ගණිතය", subjectEn: "Mathematics" },
+  { id: 8, name: "ශෂින් වික්‍රමරත්න", nameEn: "Shashin Wickramaratne", subject: "ඉතිහාසය", subjectEn: "History" },
+  { id: 9, name: "උවිඳු ශ්‍රී", nameEn: "Uvindu Sri", subject: "නර්තනය", subjectEn: "Dancing" },
+  { id: 10, name: "ඉසුරු කේ. ප්‍රේමසිංහ", nameEn: "Isuru K. Premasinghe", subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය", subjectEn: "Information & Comm. Technology" },
 ];
 
 /* ---------------- අධ්‍යාපන මට්ටම් (Education levels) ---------------- */

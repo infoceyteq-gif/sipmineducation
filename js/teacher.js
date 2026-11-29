@@ -39,7 +39,9 @@
   const classes = TIMETABLE.filter((r) => r.teacher === teacher.name);
   const grades = [...new Set(classes.map((r) => r.grade))];
 
-  const initials = teacher.name.replace(/[^\u0D80-\u0DFFA-Za-z ]/g, "").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("");
+  const name = lang() === "si" ? teacher.name : teacher.nameEn;
+  document.title = `${name} | ${SITE.name[lang()]}`;
+  const initials = name.replace(/[^\u0D80-\u0DFFA-Za-z ]/g, "").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("");
   const subjectLabel = lang() === "si" ? teacher.subject : teacher.subjectEn;
   const bio = tFmt("tp.bio", { subject: subjectLabel });
 
@@ -71,15 +73,15 @@
         <div class="teacher-avatar xl" aria-hidden="true">${initials}</div>
         <div>
           <span class="subject-tag">${subjectLabel}</span>
-          <h1>${teacher.name}</h1>
-          <p class="profile-bio">${teacher.name} — ${bio}</p>
+          <h1>${name}</h1>
+          <p class="profile-bio">${name} — ${bio}</p>
           <div class="profile-meta">
             ${grades.length ? `<span><svg width="18" height="18" aria-hidden="true"><use href="#i-cap"></use></svg> ${t("tp.teaches")}: ${grades.map((g) => (lang() === "si" ? g : (g === "සියල්ල" ? "All" : g))).join(", ")}</span>` : ""}
           </div>
           <div class="profile-cta">
             <a class="btn btn-primary" href="register.html">${t("tp.cta")} <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
             <a class="btn btn-ghost" href="tel:${SITE.phones[1].number.replace(/\s/g, "")}"><svg aria-hidden="true"><use href="#i-phone"></use></svg> ${t("tp.call")}</a>
-            <a class="btn btn-wa" href="https://wa.me/${SITE.primaryWhatsApp}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg> WhatsApp</a>
+            <a class="btn btn-wa" href="https://wa.me/${SITE.primaryWhatsApp}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg> ${t("contact.whatsapp")}</a>
           </div>
         </div>
       </div>
