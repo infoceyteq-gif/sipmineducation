@@ -5,10 +5,18 @@
 
 const I18N = {
   en: {
+    "r.language": "Prefer Sinhala?",
+    "footer.repo": "GitHub repository",
+    "tt.filter": "Filter by grade",
+    "media.flyer": "Sipmin Education Center flyer",
+    "media.logo": "Sipmin Education Center logo",
+    "lang.label": "Change language to Sinhala",
+    "nav.label": "Main menu",
     "page.home": "Sipmin Education Center | Grade 6 to O/L 2026",
     "page.register": "Student Registration | Sipmin Education Center — 2026",
     "page.teacher": "Teacher Profile | Sipmin Education Center",
     "lang.toggle": "සිංහල",
+    "contact.whatsapp": "WhatsApp",
 
     "nav.about": "About",
     "nav.subjects": "Subjects",
@@ -122,7 +130,7 @@ const I18N = {
     "r.notesPh": "e.g. times the child attends other classes, special needs, etc.",
     "r.waTarget": "WhatsApp number to send to",
     "r.waHelp": "The registration details will be sent to this number via WhatsApp.",
-    "r.submit": "Confirm registration",
+    "r.submit": "Review details",
     "r.note": "* Required fields. Your details are used only for our class registration.",
     "r.optional": "(optional)",
 
@@ -172,10 +180,18 @@ const I18N = {
   },
 
   si: {
-    "page.home": "සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය | Grade 6 to O/L 2026",
+    "r.language": "ඉංග්‍රීසියෙන් පුරවන්න කැමතිද?",
+    "footer.repo": "ගිට්හබ් කේත ගබඩාව",
+    "tt.filter": "ශ්‍රේණිය අනුව පෙරහන් කරන්න",
+    "media.flyer": "සිප්මින් අධ්‍යාපන මධ්‍යස්ථානයේ දැන්වීම",
+    "media.logo": "සිප්මින් අධ්‍යාපන මධ්‍යස්ථානයේ ලාංඡනය",
+    "lang.label": "භාෂාව ඉංග්‍රීසියට මාරු කරන්න",
+    "nav.label": "ප්‍රධාන මෙනුව",
+    "page.home": "සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය | 6 ශ්‍රේණියේ සිට සාමාන්‍ය පෙළ දක්වා 2026",
     "page.register": "ළමා ලියාපදිංචිය | සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය — 2026",
-    "page.teacher": "ගුරු profile | සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය",
-    "lang.toggle": "EN",
+    "page.teacher": "ගුරුවරයාගේ විස්තර | සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය",
+    "lang.toggle": "English",
+    "contact.whatsapp": "වට්ස්ඇප්",
 
     "nav.about": "අපි ගැන",
     "nav.subjects": "විෂයන්",
@@ -185,7 +201,7 @@ const I18N = {
     "nav.register": "ලියාපදිංචි වන්න",
     "nav.menu": "මෙනුව විවෘත / වසන්න",
 
-    "hero.badge1": "GRADE 6 – ORDINARY LEVEL",
+    "hero.badge1": "6 ශ්‍රේණියේ සිට සාමාන්‍ය පෙළ දක්වා",
     "hero.badge2": "· නව 2026 පාඩම් මාලාව",
     "hero.h1a": "6–11 ශ්‍රේණි සඳහා",
     "hero.h1b": "සාමාන්‍ය පෙළ පන්ති",
@@ -197,36 +213,36 @@ const I18N = {
     "hero.mini2": "පළපුරුදු ගුරුමණ්ඩලය",
     "hero.ttTitle": "මීළඟ පන්ති",
 
-    "stats.s1": "ශ්‍රේණි (Grade 6 to O/L)",
+    "stats.s1": "ශ්‍රේණි (සාමාන්‍ය පෙළ දක්වා)",
     "stats.s2": "විෂයන්",
     "stats.s3": "පළපුරුදු ගුරුවරු",
     "stats.s4": "අලුත් පාඩම් මාලා වසර",
 
-    "about.eyebrow": "About us",
+    "about.eyebrow": "අප ගැන",
     "about.title": "සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය ගැන",
-    "about.p1": "Grade 6 සිට සාමාන්‍ය පෙළ විභාගය දක්වා ශිෂ්‍ය ශිෂ්‍යාවන් සඳහා 2026 නව පාඩම් මාලාව යටතේ පන්ති පවත්වනු ලබන අපගේ මධ්‍යස්ථානය, එක් එක් විෂය සඳහා කැපවූ විශේෂඥ ගුරුමණ්ඩලයකින් සමන්විතයි.",
+    "about.p1": "6 ශ්‍රේණියේ සිට සාමාන්‍ය පෙළ විභාගය දක්වා ශිෂ්‍ය ශිෂ්‍යාවන් සඳහා 2026 නව පාඩම් මාලාව යටතේ පන්ති පවත්වනු ලබන අපගේ මධ්‍යස්ථානය, එක් එක් විෂය සඳහා කැපවූ විශේෂඥ ගුරුමණ්ඩලයකින් සමන්විතයි.",
     "about.c1": "විෂයන් 7ම සඳහා විශේෂඥ ගුරුවරු",
     "about.c2": "සතිය පුරා පහසු පන්ති කාලසටහනක්",
-    "about.c3": "Grade 6 – 11 සඳහා නව පාඩම් මාලාවන්",
+    "about.c3": "6–11 ශ්‍රේණි සඳහා නව පාඩම් මාලාවන්",
     "about.c4": "සුවිශේෂී සටහන් පොත් සහ ඉගැන්වීම් ද්‍රව්‍ය",
     "about.cta": "ලියාපදිංචිය ආරම්භ කරන්න",
 
-    "levels.eyebrow": "Education levels",
+    "levels.eyebrow": "අධ්‍යාපන අදියර",
     "levels.title": "හැම අධ්‍යාපන මට්ටමකටම පන්ති",
     "levels.sub": "පදනම් ගොඩනැගීමේ සිට සාමාන්‍ය පෙළ විභාගය දක්වා — එක් එක් අදියරට ඉලක්ක කරගත් ඉගැන්වීමක්.",
 
-    "subjects.eyebrow": "Subjects",
+    "subjects.eyebrow": "විෂයන්",
     "subjects.title": "අප හදාරන විෂයන්",
-    "subjects.sub": "Grade 6 සිට සාමාන්‍ය පෙළ දක්වා 2026 නව පාඩම් මාලාව යටතේ.",
+    "subjects.sub": "6 ශ්‍රේණියේ සිට සාමාන්‍ය පෙළ දක්වා 2026 නව පාඩම් මාලාව යටතේ.",
     "subjects.by": "ඉගැන්වීම",
 
-    "teachers.eyebrow": "Our teachers",
+    "teachers.eyebrow": "ගුරුමණ්ඩලය",
     "teachers.title": "ගුරුමණ්ඩලය",
     "teachers.sub": "එක් එක් විෂය භාර ගුරුවරුන් හඳුනාගන්න.",
     "teachers.avail": "ලබා ගත හැකි දින",
-    "teachers.profile": "Profile බලන්න",
+    "teachers.profile": "ගුරුවරයාගේ විස්තර බලන්න",
 
-    "tt.eyebrow": "Timetable",
+    "tt.eyebrow": "කාලසටහන",
     "tt.title": "පන්ති කාලසටහන",
     "tt.sub": "තහවුරු කළ පන්ති දින සහ වේලාවන් සඳහා මධ්‍යස්ථානය අමතන්න.",
     "tt.day": "දිනය", "tt.time": "කාලය", "tt.subject": "විෂය", "tt.grade": "ශ්‍රේණිය", "tt.teacher": "ගුරුවරයා",
@@ -241,25 +257,25 @@ const I18N = {
     "tt.gradeMany": "{g} ශ්‍රේණි",
 
     "cta.title": "ඔබේ දරුවා 2026 නව පාඩම් මාලාවට ලියාපදිංචි කරන්න",
-    "cta.p": "ලියාපදිංචි පෝරමය පුරවා ඔබේ විස්තර WhatsApp හරහා අපට එවන්න.",
+    "cta.p": "ලියාපදිංචි පෝරමය පුරවා ඔබේ විස්තර වට්ස්ඇප් හරහා අපට එවන්න.",
     "cta.btn": "ලියාපදිංචි පෝරමය වෙත",
 
-    "contact.eyebrow": "Contact",
+    "contact.eyebrow": "සම්බන්ධතා",
     "contact.title": "අප අමතන්න",
     "contact.sub": "ලියාපදිංචිය, පන්ති කාලසටහන හෝ වෙනත් කරුණු සඳහා ඕනෑම වේලාවක.",
     "contact.map": "සිතියමේ බලන්න",
     "contact.addrTitle": "සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය",
     "contact.call": "{n} ඇමතුම් අංකයට ඇමතුම් කරන්න",
-    "contact.wa": "{n} WhatsApp අංකයට පණිවිඩයක් යවන්න",
+    "contact.wa": "{n} වට්ස්ඇප් අංකයට පණිවිඩයක් යවන්න",
 
-    "footer.quick": "Quick links",
+    "footer.quick": "වැදගත් සබැඳි",
     "footer.contact": "සම්බන්ධතා",
     "footer.rights": "සියලුම හිමිකම් ඇවිරිණි.",
-    "footer.tagline": "Grade 6 සිට සාමාන්‍ය පෙළ දක්වා",
+    "footer.tagline": "6 ශ්‍රේණියේ සිට සාමාන්‍ය පෙළ දක්වා",
 
     "r.back": "මුල් පිටුවට",
     "r.title": "ළමා ලියාපදිංචි පෝරමය",
-    "r.sub": "2026 නව පාඩම් මාලාව — Grade 6 සිට සාමාන්‍ය පෙළ දක්වා. තොරතුරු පිරවීමෙන් පසු “WhatsApp මගින් යවන්න” බොත්තම ඔබන්න — WhatsApp විවෘත වූ පසු පණිවිඩය යවන්න.",
+    "r.sub": "2026 නව පාඩම් මාලාව — 6 ශ්‍රේණියේ සිට සාමාන්‍ය පෙළ දක්වා. තොරතුරු පිරවීමෙන් පසු “වට්ස්ඇප් මගින් යවන්න” බොත්තම ඔබන්න — වට්ස්ඇප් විවෘත වූ පසු පණිවිඩය යවන්න.",
     "r.errTitle": "පෝරමයේ දෝෂ කිහිපයක් ඇත",
     "r.secStudent": "ශිෂ්‍යයාගේ විස්තර",
     "r.secParent": "දෙමාපිය විස්තර සහ සම්බන්ධතා",
@@ -267,7 +283,7 @@ const I18N = {
     "r.secNotes": "වෙනත් දැනුම්දීම්",
     "r.name": "ශිෂ්‍යයාගේ සම්පූර්ණ නම",
     "r.namePh": "උදා: කේ. අමේෂා පෙරේරා",
-    "r.grade": "ශ්‍රේණිය (Grade)",
+    "r.grade": "ශ්‍රේණිය",
     "r.gradeSel": "— තෝරන්න —",
     "r.grade11": "11 ශ්‍රේණිය (සාමාන්‍ය පෙළ සූදානම)",
     "r.school": "පාසල",
@@ -281,14 +297,14 @@ const I18N = {
     "r.fatherPh": "උදා: එම්. ප්‍රසාද් පෙරේරා",
     "r.phone1": "දුරකථන අංකය",
     "r.phone1Ph": "07X XXX XXXX",
-    "r.phone1Help": "වැඩිපුරම භාවිත කරන අංකය (WhatsApp ඇත්නම් වඩා හොඳයි).",
+    "r.phone1Help": "වැඩිපුරම භාවිත කරන අංකය (වට්ස්ඇප් ඇත්නම් වඩා හොඳයි).",
     "r.phone2": "දෙවන දුරකථන අංකය",
     "r.subjectsLabel": "විෂයන් එකක් හෝ කිහිපයක් තෝරන්න",
     "r.notesLabel": "විශේෂ දැනුම්දීම්",
     "r.notesPh": "උදා: දරුවා වෙනත් පන්තියකට යන වේලාවන්, විශේෂ අවශ්‍යතා ආදිය.",
-    "r.waTarget": "WhatsApp මගින් යවන අංකය",
-    "r.waHelp": "ලියාපදිංචි විස්තර මෙම අංකයට WhatsApp ඔස්සේ යැවේ.",
-    "r.submit": "ලියාපදිංචිය සනාථ කරන්න",
+    "r.waTarget": "වට්ස්ඇප් මගින් යවන අංකය",
+    "r.waHelp": "ලියාපදිංචි විස්තර මෙම අංකයට වට්ස්ඇප් ඔස්සේ යැවේ.",
+    "r.submit": "තොරතුරු සමාලෝචනය කරන්න",
     "r.note": "* අනිවාර්ය ක්ෂේත්‍ර. ඔබේ තොරතුරු අපගේ පන්ති ලියාපදිංචිය සඳහා පමණක් භාවිතා වේ.",
     "r.optional": "(අවශ්‍ය නම් පමණයි)",
 
@@ -301,25 +317,25 @@ const I18N = {
     "e.subjects": "විෂයන් එකක් හෝ කිහිපයක් තෝරන්න.",
 
     "s.title": "ලියාපදිංචි තොරතුරු සූදානම්!",
-    "s.desc": "පහත බොත්තම ඔබා WhatsApp හරහා අප වෙත යවන්න. යවා නිම කළ පසු අපි ඉක්මනින්ම ඔබව සම්බන්ධ කර ගනිමු.",
-    "s.send": "WhatsApp මගින් යවන්න",
-    "s.copy": "විස්තර copy කරන්න",
-    "s.copied": "copy විය!",
+    "s.desc": "පහත බොත්තම ඔබා වට්ස්ඇප් හරහා අප වෙත යවන්න. යවා නිම කළ පසු අපි ඉක්මනින්ම ඔබව සම්බන්ධ කර ගනිමු.",
+    "s.send": "වට්ස්ඇප් මගින් යවන්න",
+    "s.copy": "විස්තර පිටපත් කරන්න",
+    "s.copied": "පිටපත් කළා",
     "s.print": "මුද්‍රණය",
     "s.again": "තවත් ලියාපදිංචියක් ආරම්භ කරන්න",
-    "s.live1": "ලියාපදිංචි තොරතුරු සාර්ථකව සකසන ලදී. WhatsApp බොත්තම ඔබා යවන්න.",
-    "s.live2": "විස්තර clipboard එකට copy කරන ලදී.",
-    "s.live3": "copy කළ නොහැකි විය. විස්තර තෝරාගෙන copy කරන්න.",
+    "s.live1": "ලියාපදිංචි තොරතුරු සාර්ථකව සකසන ලදී. වට්ස්ඇප් බොත්තම ඔබා යවන්න.",
+    "s.live2": "විස්තර පිටපත් කළා.",
+    "s.live3": "පිටපත් කළ නොහැකි විය. විස්තර තෝරා පිටපත් කරන්න.",
     "s.msgHead": "ළමා ලියාපදිංචිය — සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය (2026)",
     "s.mName": "ශිෂ්‍යයාගේ නම", "s.mGrade": "ශ්‍රේණිය", "s.mSchool": "පාසල", "s.mAddress": "ලිපිනය",
     "s.mMother": "මවගේ නම", "s.mFather": "පියාගේ නම", "s.mPhone1": "දුරකථන අංක", "s.mPhone2": "දෙවන දුරකථන අංක",
     "s.mSubjects": "ලියාපදිංචි විෂයන්", "s.mNotes": "විශේෂ දැනුම්දීම්",
-    "s.mFoot": "_sipmineducation වෙබ් අඩවිය හරහා යවන ලදී._",
+    "s.mFoot": "_සිප්මින් වෙබ් අඩවිය හරහා යවන ලදී._",
 
     "side.title": "ලියාපදිංචිය පිළිබඳ සටහන්",
     "side.n1": "ශ්‍රේණිය අනුව අදාළ විෂයන් තෝරාගන්න.",
     "side.n2": "නම, ලිපිනය, දෙමාපිය නම් සහ දුරකථන අංක නිවැරදිව ඇතුළත් කරන්න.",
-    "side.n3": "පෝරමය සනාථ කිරීමෙන් පසු WhatsApp බොත්තම ඔබා අප වෙත යවන්න.",
+    "side.n3": "පෝරමය සනාථ කිරීමෙන් පසු වට්ස්ඇප් බොත්තම ඔබා අප වෙත යවන්න.",
     "side.n4": "පන්ති දින සහ වේලාවන් සඳහා මධ්‍යස්ථානය අමතන්න.",
     "side.contact": "අප අමතන්න",
     "side.help": "පන්ති, ගාස්තු හෝ කාලසටහන් පිළිබඳ ඕනෑම ප්‍රශ්නයක් සඳහා ඇමතුමක් දෙන්න.",
@@ -339,10 +355,10 @@ const I18N = {
 
 /* ---------- language helpers ---------- */
 function getLang() {
-  return localStorage.getItem("sipmin-lang") || "en"; // default: English
+  return localStorage.getItem(document.documentElement.dataset.languageKey || "sipmin-lang") || document.documentElement.dataset.defaultLanguage || "en";
 }
 function setLang(lang) {
-  localStorage.setItem("sipmin-lang", lang);
+  localStorage.setItem(document.documentElement.dataset.languageKey || "sipmin-lang", lang);
 }
 function t(key) {
   const dict = I18N[getLang()] || I18N.en;
@@ -366,6 +382,9 @@ function applyI18n() {
   });
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
     el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    el.alt = t(el.dataset.i18nAlt);
   });
   const titleEl = document.querySelector("title[data-i18n]");
   if (titleEl) document.title = t(titleEl.getAttribute("data-i18n"));

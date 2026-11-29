@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si" data-language-key="sipmin-registration-lang" data-default-language="si">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,17 +24,16 @@
   </svg>
 
   <header class="site-header" id="site-header">
-    <nav class="nav" aria-label="Main menu">
+    <nav class="nav" aria-label="Main menu" data-i18n-aria="nav.label">
       <a class="brand" href="index.html">
-        <img src="assets/logo.png" alt="Sipmin Education Center logo" />
-        <span class="brand-name"><span data-brand-name>Sipmin Education Center</span><small>SIPMIN EDUCATION CENTER</small></span>
+        <img src="assets/logo.png" alt="Sipmin Education Center logo" data-i18n-alt="media.logo" />
+        <span class="brand-name"><span data-brand-name>Sipmin Education Center</span></span>
       </a>
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html#subjects" data-i18n="nav.subjects">Subjects</a></li>
         <li><a href="index.html#timetable" data-i18n="nav.timetable">Timetable</a></li>
         <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
-      <button class="btn btn-ghost lang-btn" id="lang-toggle" type="button" aria-label="Change language">සිංහල</button>
     </nav>
   </header>
 
@@ -48,6 +47,10 @@
       <div class="register-layout">
         <!-- ======== FORM ======== -->
         <div class="form-card">
+          <div class="registration-language">
+            <span data-i18n="r.language">ඉංග්‍රීසියෙන් පුරවන්න කැමතිද?</span>
+            <button class="btn btn-primary lang-btn" id="lang-toggle" type="button" aria-label="Change language" data-i18n-aria="lang.label">English</button>
+          </div>
           <h1 data-i18n="r.title">Student Registration Form</h1>
           <p class="sub" data-i18n="r.sub"></p>
 
@@ -86,7 +89,7 @@
 
               <div class="field full" id="f-address">
                 <label for="address"><span data-i18n="r.address">Address</span> *</label>
-                <textarea id="address" name="address" data-i18n-ph="r.addressPh" aria-describedby="e-address"></textarea>
+                <textarea id="address" name="address" autocomplete="street-address" data-i18n-ph="r.addressPh" aria-describedby="e-address"></textarea>
                 <p class="err" id="e-address"><svg aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
               </div>
             </div>
@@ -95,7 +98,7 @@
             <div class="form-grid">
               <div class="field" id="f-mother">
                 <label for="mother-name"><span data-i18n="r.mother">Mother's name</span> *</label>
-                <input type="text" id="mother-name" name="motherName" autocomplete="off" data-i18n-ph="r.motherPh" aria-describedby="e-mother-name" />
+                <input type="text" id="mother-name" name="motherName" autocomplete="section-parent name" data-i18n-ph="r.motherPh" aria-describedby="e-mother-name" />
                 <p class="err" id="e-mother-name"><svg aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
               </div>
 
@@ -141,7 +144,7 @@
 
             <div class="form-actions">
               <button type="submit" class="btn btn-primary" id="submit-btn">
-                <span data-i18n="r.submit">Confirm registration</span>
+                <span data-i18n="r.submit">Review details</span>
                 <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
               </button>
               <p class="note" data-i18n="r.note"></p>

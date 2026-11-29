@@ -18,13 +18,6 @@
   /* ---------- i18n + brand ---------- */
   applyI18n();
   $$("[data-brand-name]").forEach((el) => { el.textContent = SITE.name[lang()]; });
-  const langToggle = $("#lang-toggle");
-  if (langToggle) {
-    langToggle.addEventListener("click", () => {
-      setLang(lang() === "si" ? "en" : "si");
-      location.reload();
-    });
-  }
 
   /* ---------- Fill phone select from data ---------- */
   const waTarget = $("#wa-target");
@@ -53,8 +46,8 @@
   if (subjectsGrid) {
     subjectsGrid.innerHTML = SUBJECTS.map((s) => `
       <label class="subject-chip">
-        <input type="checkbox" name="subjects" value="${s.si} (${s.en})" />
-        <span>${lang() === "si" ? s.si : s.en}</span>
+        <input type="checkbox" name="subjects" value="${s.id}" />
+        <span data-subject-label="${s.id}">${s[lang()]}</span>
       </label>`).join("");
   }
 
@@ -155,7 +148,7 @@
   const summary = $("#error-summary");
   const summaryList = $("#error-summary-list");
 
-  function showSummary(items) {
+  function showSummary(items, moveFocus) {
     if (!summary || !summaryList) return;
     if (items.length === 0) {
       summary.classList.remove("visible");
@@ -165,11 +158,11 @@
       .map((it) => `<li><a href="#${it.id}" data-focus="${it.id}">${it.label}: ${it.message}</a></li>`)
       .join("");
     summary.classList.add("visible");
-    summary.focus();
+    if (moveFocus) summary.focus();
     summaryList.querySelectorAll("a").forEach((a) => {
       a.addEventListener("click", (e) => {
         e.preventDefault();
-        const target = $("#" + a.dataset.focus) || $("#subjects-grid input");
+        const target = a.dataset.focus === "subjects-grid" ? $("#subjects-grid input") : $("#" + a.dataset.focus);
         if (target) {
           target.focus();
           target.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -181,7 +174,7 @@
   /* ---------- Build message ---------- */
   function buildMessage() {
     const val = (id) => ($("#" + id) ? $("#" + id).value.trim() : "");
-    const subjects = $$('input[name="subjects"]:checked').map((c) => c.value);
+    const subjects = $$('input[name="subjects"]:checked').map((c) => SUBJECTS.find((subject) => subject.id === c.value)[lang()]);
     const lines = [
       "*" + t("s.msgHead") + "*",
       "———————————————",
@@ -201,10 +194,7 @@
     return lines.join("\n");
   }
 
-  /* ---------- Submit ---------- */
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-
+  function reviewForm(moveFocus) {
     const invalidItems = [];
     Object.keys(fields).forEach((id) => {
       const ok = validateField(id);
@@ -222,8 +212,11 @@
       invalidItems.push({ id: "subjects-grid", label: t("r.subjectsLabel"), message: t("e.subjects") });
     }
 
-    showSummary(invalidItems);
-    if (invalidItems.length > 0) return;
+    showSummary(invalidItems, moveFocus);
+    if (invalidItems.length > 0) {
+      $("#success-panel").classList.remove("visible");
+      return;
+    }
 
     const message = buildMessage();
     const target = waTarget ? waTarget.value : (SITE.primaryWhatsApp || "");
@@ -238,8 +231,36 @@
     const live = $("#live-msg");
     if (live) live.textContent = t("s.live1");
     const panel = $("#success-panel");
-    panel.scrollIntoView({ behavior: "smooth", block: "start" });
-    panel.focus();
+    if (moveFocus) {
+      panel.scrollIntoView({ block: "start" });
+      panel.focus();
+    }
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    reviewForm(true);
+  });
+
+  $("#lang-toggle").addEventListener("click", () => {
+    setLang(lang() === "si" ? "en" : "si");
+    applyI18n();
+    $$("[data-brand-name]").forEach((el) => { el.textContent = SITE.name[lang()]; });
+    $$("[data-subject-label]").forEach((el) => {
+      el.textContent = SUBJECTS.find((subject) => subject.id === el.dataset.subjectLabel)[lang()];
+    });
+    SITE.phones.forEach((phone, index) => {
+      const option = phone.wa && waTarget.querySelector(`option[value="${phone.wa}"]`);
+      if (option) option.textContent = `${phone.number} — ${phone.label[lang()]}`;
+      $$("#side-phones .lbl")[index].textContent = phone.label[lang()];
+    });
+    $("#footer-motto-2").textContent = `“${SITE.motto[lang()]}”`;
+    if (summary.classList.contains("visible") || $("#success-panel").classList.contains("visible")) {
+      reviewForm(false);
+    } else {
+      $$("[aria-invalid=\"true\"]", form).forEach((input) => validateField(input.id));
+      if (subjectsGrid.classList.contains("invalid")) validateSubjects();
+    }
   });
 
   /* ---------- Copy button ---------- */
@@ -254,9 +275,8 @@
         const live = $("#live-msg");
         if (live) live.textContent = t("s.live2");
         if (label) {
-          const original = label.textContent;
           label.textContent = t("s.copied");
-          setTimeout(() => { label.textContent = original; }, 1600);
+          setTimeout(() => { label.textContent = t("s.copy"); }, 1600);
         }
       } catch (_) {
         const live = $("#live-msg");

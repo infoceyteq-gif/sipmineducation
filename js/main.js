@@ -67,12 +67,11 @@
   const subjectsGrid = $("#subjects-grid");
   if (subjectsGrid) {
     subjectsGrid.innerHTML = SUBJECTS.map((s) => {
-      const teachers = TEACHERS.filter((x) => x.subjectEn === s.en).map((teacher) => teacher.name);
+      const teachers = TEACHERS.filter((x) => x.subjectEn === s.en).map((teacher) => (lang() === "si" ? teacher.name : teacher.nameEn));
       return `
         <article class="card subject-card reveal">
           <div class="ic"><svg aria-hidden="true"><use href="#i-${s.icon}"></use></svg></div>
           <h3>${lang() === "si" ? s.si : s.en}</h3>
-          <div class="en">${lang() === "si" ? s.en : s.si}</div>
           <div class="teacher-line">
             <svg width="17" height="17" aria-hidden="true"><use href="#i-users"></use></svg>
             ${t("subjects.by")}: ${teachers.join(", ")}
@@ -87,9 +86,9 @@
     teachersGrid.innerHTML = TEACHERS.map((tt) => `
       <article class="card teacher-card reveal">
         <div class="head">
-          <div class="teacher-avatar" aria-hidden="true">${initials(tt.name)}</div>
+          <div class="teacher-avatar" aria-hidden="true">${initials(lang() === "si" ? tt.name : tt.nameEn)}</div>
           <div>
-            <h3>${tt.name}</h3>
+            <h3>${lang() === "si" ? tt.name : tt.nameEn}</h3>
             <span class="subject-tag">${lang() === "si" ? tt.subject : tt.subjectEn}</span>
           </div>
         </div>
@@ -146,7 +145,7 @@
           <td class="tt-time">${r.time}</td>
           <td>${lang() === "si" ? r.subject : r.subjectEn}</td>
           <td><span class="grade-badge">${gradeBadge(r)}</span></td>
-          <td>${r.teacher}</td>
+          <td>${lang() === "si" ? r.teacher : (TEACHERS.find((teacher) => teacher.name === r.teacher)?.nameEn || r.teacherEn || "")}</td>
         </tr>`).join("");
     }
     if (ttCards) {
@@ -157,7 +156,7 @@
             <span class="grade-badge">${gradeBadge(r)}</span>
           </div>
           <div class="sub">${lang() === "si" ? r.subject : r.subjectEn}</div>
-          <div class="meta">${r.time} · ${r.teacher}</div>
+          <div class="meta">${r.time} · ${lang() === "si" ? r.teacher : (TEACHERS.find((teacher) => teacher.name === r.teacher)?.nameEn || r.teacherEn || "")}</div>
         </div>`).join("");
     }
     if (ttEmpty) ttEmpty.classList.toggle("visible", rows.length === 0);
@@ -191,7 +190,7 @@
     contactList.innerHTML = SITE.phones.map((p) => `
       <div class="contact-item">
         <div class="ic ${p.wa ? "wa" : ""}">
-          <svg aria-hidden="true"><use href="#i-${p.label.en.includes("WhatsApp") ? "wa" : "phone"}"></use></svg>
+          <svg aria-hidden="true"><use href="#i-${p.wa ? "wa" : "phone"}"></use></svg>
         </div>
         <div>
           <div class="num">${p.number}</div>
