@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ළමා ලියාපදිංචිය | සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය — 2026</title>
-  <meta name="description" content="සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය 2026 නව පාඩම් මාලාව සඳහා ඔබේ දරුවා ලියාපදිංචි කරන්න. Grade 6 – 11." />
+  <title data-i18n="page.register">Student Registration | Sipmin Education Center — 2026</title>
+  <meta name="description" content="Register your child for the Sipmin Education Center 2026 new syllabus. Grade 6 – 11." />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,21 +21,20 @@
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="6" y2="12"/><polyline points="11 6 5 12 11 18"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
     <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
-    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></symbol>
   </svg>
 
   <header class="site-header" id="site-header">
-    <nav class="nav" aria-label="ප්‍රධාන මෙනුව">
+    <nav class="nav" aria-label="Main menu">
       <a class="brand" href="index.html">
-        <img src="assets/logo.png" alt="සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය ලාංඡනය" />
-        <span class="brand-name">සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය<small>SIPMIN EDUCATION CENTER</small></span>
+        <img src="assets/logo.png" alt="Sipmin Education Center logo" />
+        <span class="brand-name"><span data-brand-name>Sipmin Education Center</span><small>SIPMIN EDUCATION CENTER</small></span>
       </a>
       <ul class="nav-links" id="nav-links">
-        <li><a href="index.html#subjects">විෂයන්</a></li>
-        <li><a href="index.html#timetable">කාලසටහන</a></li>
-        <li><a href="index.html#contact">සම්බන්ධ වන්න</a></li>
+        <li><a href="index.html#subjects" data-i18n="nav.subjects">Subjects</a></li>
+        <li><a href="index.html#timetable" data-i18n="nav.timetable">Timetable</a></li>
+        <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
+      <button class="btn btn-ghost lang-btn" id="lang-toggle" type="button" aria-label="Change language">සිංහල</button>
     </nav>
   </header>
 
@@ -43,147 +42,134 @@
     <div class="container">
       <a class="back-link" href="index.html">
         <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
-        මුල් පිටුවට
+        <span data-i18n="r.back">Back to home</span>
       </a>
 
       <div class="register-layout">
         <!-- ======== FORM ======== -->
         <div class="form-card">
-          <h1>ළමා ලියාපදිංචි පෝරමය</h1>
-          <p class="sub">
-            2026 නව පාඩම් මාලාව — Grade 6 සිට උසස් පෙළ දක්වා. තොරතුරු පිරවීමෙන් පසු
-            “WhatsApp මගින් යවන්න” බොත්තම ඔබන්න — ඔබේ විස්තර සෘජුවම අප වෙත ලැබේ.
-          </p>
+          <h1 data-i18n="r.title">Student Registration Form</h1>
+          <p class="sub" data-i18n="r.sub"></p>
 
-          <!-- error summary (ui-ux-form: form.errorSummary) -->
           <div class="error-summary" id="error-summary" tabindex="-1" role="alert">
-            <h2><svg width="20" height="20" aria-hidden="true"><use href="#i-alert"></use></svg> පෝරමයේ දෝෂ කිහිපයක් ඇත</h2>
+            <h2><svg width="20" height="20" aria-hidden="true"><use href="#i-alert"></use></svg> <span data-i18n="r.errTitle"></span></h2>
             <ul id="error-summary-list"></ul>
           </div>
 
           <form id="reg-form" novalidate>
-            <div class="form-section-title">ශිෂ්‍යයාගේ විස්තර</div>
+            <div class="form-section-title" data-i18n="r.secStudent">Student details</div>
             <div class="form-grid">
               <div class="field full" id="f-name">
-                <label for="student-name">ශිෂ්‍යයාගේ සම්පූර්ණ නම *</label>
-                <input type="text" id="student-name" name="studentName" autocomplete="name"
-                       placeholder="උදා: කේ. අමේෂා පෙරේරා" aria-describedby="e-student-name" />
+                <label for="student-name"><span data-i18n="r.name">Student's full name</span> *</label>
+                <input type="text" id="student-name" name="studentName" autocomplete="name" data-i18n-ph="r.namePh" aria-describedby="e-student-name" />
                 <p class="err" id="e-student-name"><svg aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
               </div>
 
               <div class="field" id="f-grade">
-                <label for="grade">ශ්‍රේණිය (Grade) *</label>
+                <label for="grade"><span data-i18n="r.grade">Grade</span> *</label>
                 <select id="grade" name="grade" aria-describedby="e-grade">
-                  <option value="">— තෝරන්න —</option>
-                  <option value="6">6 ශ්‍රේණිය</option>
-                  <option value="7">7 ශ්‍රේණිය</option>
-                  <option value="8">8 ශ්‍රේණිය</option>
-                  <option value="9">9 ශ්‍රේණිය</option>
-                  <option value="10">10 ශ්‍රේණිය</option>
-                  <option value="11">11 ශ්‍රේණිය (උසස් පෙළ සූදානම)</option>
+                  <option value="" data-i18n="r.gradeSel">— Select —</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                  <option value="11" data-i18n="r.grade11">Grade 11 (O/L preparation)</option>
                 </select>
                 <p class="err" id="e-grade"><svg aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
               </div>
 
               <div class="field" id="f-school">
-                <label for="school">පාසල <span class="opt">(අවශ්‍ය නම් පමණයි)</span></label>
-                <input type="text" id="school" name="school" placeholder="උදා: ශාන්ත මරියා විද්‍යාලය" />
+                <label for="school"><span data-i18n="r.school">School</span> <span class="opt" data-i18n="r.schoolOpt">(optional)</span></label>
+                <input type="text" id="school" name="school" data-i18n-ph="r.schoolPh" />
               </div>
 
               <div class="field full" id="f-address">
-                <label for="address">ලිපිනය *</label>
-                <textarea id="address" name="address" placeholder="ගෙදර ලිපිනය, ගම/නගරය" aria-describedby="e-address"></textarea>
+                <label for="address"><span data-i18n="r.address">Address</span> *</label>
+                <textarea id="address" name="address" data-i18n-ph="r.addressPh" aria-describedby="e-address"></textarea>
                 <p class="err" id="e-address"><svg aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
               </div>
             </div>
 
-            <div class="form-section-title">දෙමාපිය විස්තර සහ සම්බන්ධතා</div>
+            <div class="form-section-title" data-i18n="r.secParent">Parent & contact details</div>
             <div class="form-grid">
               <div class="field" id="f-mother">
-                <label for="mother-name">මවගේ නම *</label>
-                <input type="text" id="mother-name" name="motherName" autocomplete="off"
-                       placeholder="උදා: එස්. නිලූකා පෙරේරා" aria-describedby="e-mother-name" />
+                <label for="mother-name"><span data-i18n="r.mother">Mother's name</span> *</label>
+                <input type="text" id="mother-name" name="motherName" autocomplete="off" data-i18n-ph="r.motherPh" aria-describedby="e-mother-name" />
                 <p class="err" id="e-mother-name"><svg aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
               </div>
 
               <div class="field" id="f-father">
-                <label for="father-name">පියාගේ නම <span class="opt">(අවශ්‍ය නම් පමණයි)</span></label>
-                <input type="text" id="father-name" name="fatherName" placeholder="උදා: එම්. ප්‍රසාද් පෙරේරා" />
+                <label for="father-name"><span data-i18n="r.father">Father's name</span> <span class="opt" data-i18n="r.schoolOpt">(optional)</span></label>
+                <input type="text" id="father-name" name="fatherName" data-i18n-ph="r.fatherPh" />
               </div>
 
               <div class="field" id="f-phone1">
-                <label for="phone1">දුරකථන අංකය *</label>
-                <input type="tel" id="phone1" name="phone1" inputmode="tel" autocomplete="tel"
-                       placeholder="07X XXX XXXX" aria-describedby="e-phone1 h-phone1" />
-                <p class="help" id="h-phone1">වැඩිපුරම භාවිත කරන අංකය (WhatsApp ඇත්නම් වඩා හොඳයි).</p>
+                <label for="phone1"><span data-i18n="r.phone1">Phone number</span> *</label>
+                <input type="tel" id="phone1" name="phone1" inputmode="tel" autocomplete="tel" data-i18n-ph="r.phone1Ph" aria-describedby="e-phone1 h-phone1" />
+                <p class="help" id="h-phone1" data-i18n="r.phone1Help"></p>
                 <p class="err" id="e-phone1"><svg aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
               </div>
 
               <div class="field" id="f-phone2">
-                <label for="phone2">දෙවන දුරකථන අංකය <span class="opt">(අවශ්‍ය නම් පමණයි)</span></label>
-                <input type="tel" id="phone2" name="phone2" inputmode="tel" placeholder="07X XXX XXXX"
-                       aria-describedby="e-phone2" />
+                <label for="phone2"><span data-i18n="r.phone2">Second phone number</span> <span class="opt" data-i18n="r.schoolOpt">(optional)</span></label>
+                <input type="tel" id="phone2" name="phone2" inputmode="tel" data-i18n-ph="r.phone1Ph" aria-describedby="e-phone2" />
                 <p class="err" id="e-phone2"><svg aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
               </div>
             </div>
 
-            <div class="form-section-title">ලියාපදිංචි විය යුතු විෂයන්</div>
+            <div class="form-section-title" data-i18n="r.secSubjects">Subjects to register</div>
             <div class="field full" id="f-subjects">
-              <label id="subjects-label">විෂයන් එකක් හෝ කිහිපයක් තෝරන්න *</label>
+              <label id="subjects-label"><span data-i18n="r.subjectsLabel"></span> *</label>
               <div class="subjects-grid" id="subjects-grid" role="group" aria-labelledby="subjects-label" aria-describedby="e-subjects"></div>
               <p class="err" id="e-subjects"><svg aria-hidden="true"><use href="#i-alert"></use></svg><span></span></p>
             </div>
 
-            <div class="form-section-title">වෙනත් දැනුම්දීම්</div>
+            <div class="form-section-title" data-i18n="r.secNotes">Other notes</div>
             <div class="form-grid">
               <div class="field full" id="f-notes">
-                <label for="notes">විශේෂ දැනුම්දීම් <span class="opt">(අවශ්‍ය නම් පමණයි)</span></label>
-                <textarea id="notes" name="notes" placeholder="උදා: දරුවා වෙනත් පන්තියකට යන වේලාවන්, විශේෂ අවශ්‍යතා ආදිය."></textarea>
+                <label for="notes"><span data-i18n="r.notesLabel">Special notes</span> <span class="opt" data-i18n="r.schoolOpt">(optional)</span></label>
+                <textarea id="notes" name="notes" data-i18n-ph="r.notesPh"></textarea>
               </div>
 
               <div class="field" id="f-wa-target">
-                <label for="wa-target">WhatsApp මගින් යවන අංකය</label>
+                <label for="wa-target"><span data-i18n="r.waTarget">WhatsApp number to send to</span></label>
                 <select id="wa-target" name="waTarget"></select>
-                <p class="help">ලියාපදිංචි විස්තර මෙම අංකයට WhatsApp ඔස්සේ යැවේ.</p>
+                <p class="help" data-i18n="r.waHelp"></p>
               </div>
             </div>
 
             <div class="form-actions">
               <button type="submit" class="btn btn-primary" id="submit-btn">
-                ලියාපදිංචිය සනාථ කරන්න
+                <span data-i18n="r.submit">Confirm registration</span>
                 <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
               </button>
-              <p class="note">
-                * අනිවාර්ය ක්ෂේත්‍ර. ඔබේ තොරතුරු අපගේ පන්ති ලියාපදිංචිය සඳහා පමණක් භාවිතා වේ.
-              </p>
+              <p class="note" data-i18n="r.note"></p>
             </div>
           </form>
 
           <!-- success panel -->
           <div class="success-panel" id="success-panel" tabindex="-1">
             <div class="success-check"><svg aria-hidden="true"><use href="#i-check"></use></svg></div>
-            <h2>ලියාපදිංචි තොරතුරු සූදානම්!</h2>
-            <p class="desc">
-              පහත බොත්තම ඔබා WhatsApp හරහා අප වෙත යවන්න. යවා නිම කළ පසු අපි ඉක්මනින්ම
-              ඔබව සම්බන්ධ කර ගනිමු.
-            </p>
+            <h2 data-i18n="s.title"></h2>
+            <p class="desc" data-i18n="s.desc"></p>
             <div class="success-actions">
               <a class="btn btn-wa" id="wa-send" href="#" target="_blank" rel="noopener">
                 <svg aria-hidden="true"><use href="#i-wa"></use></svg>
-                WhatsApp මගින් යවන්න
+                <span data-i18n="s.send">Send via WhatsApp</span>
               </a>
               <button class="btn btn-ghost" id="copy-btn" type="button">
                 <svg aria-hidden="true"><use href="#i-copy"></use></svg>
-                විස්තර copy කරන්න
+                <span id="copy-label" data-i18n="s.copy">Copy details</span>
               </button>
               <button class="btn btn-ghost" id="print-btn" type="button">
                 <svg aria-hidden="true"><use href="#i-print"></use></svg>
-                මුද්‍රණය
+                <span data-i18n="s.print">Print</span>
               </button>
             </div>
             <pre class="success-details" id="success-details"></pre>
             <p class="desc" style="margin-top:22px">
-              තවත් දරුවෙකු ලියාපදිංචි කිරීමට? <a href="register.html" style="color:var(--red-dark);font-weight:700;text-decoration:underline">නව ලියාපදිංචියක් ආරම්භ කරන්න</a>
+              <a href="register.html" style="color:var(--red-dark);font-weight:700;text-decoration:underline" data-i18n="s.again"></a>
             </p>
             <p class="sr-only" id="live-msg" aria-live="polite"></p>
           </div>
@@ -191,18 +177,16 @@
 
         <!-- ======== SIDE ======== -->
         <aside class="side-card">
-          <h2>ලියාපදිංචිය පිළිබඳ සටහන්</h2>
+          <h2 data-i18n="side.title">Registration notes</h2>
           <ul class="mini-list">
-            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> ශ්‍රේණිය අනුව අදාළ විෂයන් තෝරාගන්න.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> නම, ලිපිනය, දෙමාපිය නම් සහ දුරකථන අංක නිවැරදිව ඇතුළත් කරන්න.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> පෝරමය සනාථ කිරීමෙන් පසු WhatsApp බොත්තම ඔබා අප වෙත යවන්න.</li>
-            <li><svg aria-hidden="true"><use href="#i-calendar"></use></svg> පන්ති කාලසටහන <a href="index.html#timetable" style="color:var(--red-dark);font-weight:700;text-decoration:underline">මුල් පිටුවේ</a> බලන්න පුළුවන්.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> <span data-i18n="side.n1"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> <span data-i18n="side.n2"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> <span data-i18n="side.n3"></span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"></use></svg> <span data-i18n="side.n4"></span></li>
           </ul>
-          <h2>අප අමතන්න</h2>
+          <h2 data-i18n="side.contact">Contact us</h2>
           <div id="side-phones"></div>
-          <p class="help" style="margin-top:10px;color:var(--muted);font-size:0.85rem">
-            පන්ති, ගාස්තු හෝ කාලසටහන් පිළිබඳ ඕනෑම ප්‍රශ්නයක් සඳහා ඇමතුමක් දෙන්න.
-          </p>
+          <p class="help" style="margin-top:10px;color:var(--muted);font-size:0.85rem" data-i18n="side.help"></p>
         </aside>
       </div>
     </div>
@@ -211,13 +195,17 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom" style="border-top:none">
-        <span>© 2026 සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය. සියලුම හිමිකම් ඇවිරිණි.</span>
-        <span>“සතුට සිතට සොඳින් ගෙන යාමට සැම විටම සැරසේවා”</span>
+        <span>© 2026 <span data-brand-name></span>. <span data-i18n="footer.rights"></span></span>
+        <span id="footer-motto-2"></span>
       </div>
     </div>
   </footer>
 
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/register.js"></script>
+  <script>
+    document.getElementById("footer-motto-2").textContent = "“" + SITE.motto[getLang()] + "”";
+  </script>
 </body>
 </html>

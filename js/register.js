@@ -1,6 +1,6 @@
 /* ============================================================
    සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය — register.js
-   Registration form: validation + WhatsApp submission
+   Registration form: bilingual validation + WhatsApp submission
    රීති: on-blur සහ on-submit validation, දෝෂය ක්ෂේත්‍රය අසල,
    error summary links සමඟ, submit බොත්තම සැමවිටම enabled.
    ============================================================ */
@@ -10,27 +10,39 @@
 
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const lang = () => getLang();
 
   const form = $("#reg-form");
   if (!form) return;
 
+  /* ---------- i18n + brand ---------- */
+  applyI18n();
+  $$("[data-brand-name]").forEach((el) => { el.textContent = SITE.name[lang()]; });
+  const langToggle = $("#lang-toggle");
+  if (langToggle) {
+    langToggle.addEventListener("click", () => {
+      setLang(lang() === "si" ? "en" : "si");
+      location.reload();
+    });
+  }
+
   /* ---------- Fill phone select from data ---------- */
   const waTarget = $("#wa-target");
-  if (waTarget && window.SITE) {
+  if (waTarget) {
     waTarget.innerHTML = SITE.phones
       .filter((p) => p.wa)
-      .map((p) => `<option value="${p.wa}" ${p.wa === SITE.primaryWhatsApp ? "selected" : ""}>${p.number} — ${p.label}</option>`)
+      .map((p) => `<option value="${p.wa}" ${p.wa === SITE.primaryWhatsApp ? "selected" : ""}>${p.number} — ${p.label[lang()]}</option>`)
       .join("");
   }
 
   /* ---------- Side phones ---------- */
   const sidePhones = $("#side-phones");
-  if (sidePhones && window.SITE) {
+  if (sidePhones) {
     sidePhones.innerHTML = SITE.phones.map((p) => `
       <a class="side-phone" href="tel:${p.number.replace(/\s/g, "")}">
         <div>
           <div class="num">${p.number}</div>
-          <div class="lbl">${p.label}</div>
+          <div class="lbl">${p.label[lang()]}</div>
         </div>
         <svg aria-hidden="true"><use href="#i-phone"></use></svg>
       </a>`).join("");
@@ -38,47 +50,47 @@
 
   /* ---------- Subject checkboxes ---------- */
   const subjectsGrid = $("#subjects-grid");
-  if (subjectsGrid && window.SUBJECTS) {
+  if (subjectsGrid) {
     subjectsGrid.innerHTML = SUBJECTS.map((s) => `
       <label class="subject-chip">
         <input type="checkbox" name="subjects" value="${s.si} (${s.en})" />
-        <span>${s.si}</span>
+        <span>${lang() === "si" ? s.si : s.en}</span>
       </label>`).join("");
   }
 
   /* ---------- Validation rules ---------- */
   const fields = {
     "student-name": {
-      wrap: "#f-name", err: "#e-student-name", label: "ශිෂ්‍යයාගේ සම්පූර්ණ නම",
-      validate: (v) => v.trim().length >= 2 ? "" : "ශිෂ්‍යයාගේ සම්පූර්ණ නම ඇතුළත් කරන්න (අවම අකුරු 2ක්).",
+      wrap: "#f-name", err: "#e-student-name", labelKey: "r.name", errKey: "e.name",
+      validate: (v) => v.trim().length >= 2 ? "" : t("e.name"),
     },
     "grade": {
-      wrap: "#f-grade", err: "#e-grade", label: "ශ්‍රේණිය",
-      validate: (v) => v ? "" : "ශ්‍රේණිය තෝරන්න (6 – 11).",
+      wrap: "#f-grade", err: "#e-grade", labelKey: "r.grade", errKey: "e.grade",
+      validate: (v) => v ? "" : t("e.grade"),
     },
     "address": {
-      wrap: "#f-address", err: "#e-address", label: "ලිපිනය",
-      validate: (v) => v.trim().length >= 4 ? "" : "ලිපිනය ඇතුළත් කරන්න (ගම/නගරය සමඟ).",
+      wrap: "#f-address", err: "#e-address", labelKey: "r.address", errKey: "e.address",
+      validate: (v) => v.trim().length >= 4 ? "" : t("e.address"),
     },
     "mother-name": {
-      wrap: "#f-mother", err: "#e-mother-name", label: "මවගේ නම",
-      validate: (v) => v.trim().length >= 2 ? "" : "මවගේ නම ඇතුළත් කරන්න.",
+      wrap: "#f-mother", err: "#e-mother-name", labelKey: "r.mother", errKey: "e.mother",
+      validate: (v) => v.trim().length >= 2 ? "" : t("e.mother"),
     },
     "phone1": {
-      wrap: "#f-phone1", err: "#e-phone1", label: "දුරකථන අංකය",
+      wrap: "#f-phone1", err: "#e-phone1", labelKey: "r.phone1", errKey: "e.phone",
       validate: (v) => {
         const digits = v.replace(/[^\d]/g, "");
-        if (!digits) return "දුරකථන අංකය ඇතුළත් කරන්න.";
-        if (digits.length < 9 || digits.length > 11) return "දුරකථන අංකය සම්පූර්ණ නොවේ. උදා: 077 123 4567";
+        if (!digits) return t("e.phone");
+        if (digits.length < 9 || digits.length > 11) return t("e.phoneBad");
         return "";
       },
     },
     "phone2": {
-      wrap: "#f-phone2", err: "#e-phone2", label: "දෙවන දුරකථන අංකය", optional: true,
+      wrap: "#f-phone2", err: "#e-phone2", labelKey: "r.phone2", errKey: "e.phoneBad", optional: true,
       validate: (v) => {
         if (!v.trim()) return "";
         const digits = v.replace(/[^\d]/g, "");
-        return (digits.length >= 9 && digits.length <= 11) ? "" : "දුරකථන අංකය සම්පූර්ණ නොවේ. උදා: 077 123 4567";
+        return (digits.length >= 9 && digits.length <= 11) ? "" : t("e.phoneBad");
       },
     },
   };
@@ -109,12 +121,10 @@
     return !message;
   }
 
-  // on-blur validation (validate late, report close)
   Object.keys(fields).forEach((id) => {
     const input = $("#" + id);
     if (!input) return;
     input.addEventListener("blur", () => validateField(id));
-    // while typing: only clear an error already shown
     input.addEventListener("input", () => {
       const wrap = $(fields[id].wrap);
       if (wrap && wrap.classList.contains("invalid")) validateField(id);
@@ -128,9 +138,7 @@
     if (checked.length === 0) {
       if (gridWrap) gridWrap.classList.add("invalid");
       if (subjectsGrid) subjectsGrid.classList.add("invalid");
-      if (err) {
-        err.querySelector("span").textContent = "විෂයන් එකක් හෝ කිහිපයක් තෝරන්න.";
-      }
+      if (err) err.querySelector("span").textContent = t("e.subjects");
       return false;
     }
     if (gridWrap) gridWrap.classList.remove("invalid");
@@ -175,21 +183,21 @@
     const val = (id) => ($("#" + id) ? $("#" + id).value.trim() : "");
     const subjects = $$('input[name="subjects"]:checked').map((c) => c.value);
     const lines = [
-      "*ළමා ලියාපදිංචිය — සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය (2026)*",
+      "*" + t("s.msgHead") + "*",
       "———————————————",
-      "ශිෂ්‍යයාගේ නම: " + val("student-name"),
-      "ශ්‍රේණිය: " + val("grade"),
+      t("s.mName") + ": " + val("student-name"),
+      t("s.mGrade") + ": " + val("grade"),
     ];
-    if (val("school")) lines.push("පාසල: " + val("school"));
-    lines.push("ලිපිනය: " + val("address"));
-    lines.push("මවගේ නම: " + val("mother-name"));
-    if (val("father-name")) lines.push("පියාගේ නම: " + val("father-name"));
-    lines.push("දුරකථන අංක: " + val("phone1"));
-    if (val("phone2")) lines.push("දෙවන දුරකථන අංක: " + val("phone2"));
-    lines.push("ලියාපදිංචි විෂයන්: " + subjects.join(", "));
-    if (val("notes")) lines.push("විශේෂ දැනුම්දීම්: " + val("notes"));
+    if (val("school")) lines.push(t("s.mSchool") + ": " + val("school"));
+    lines.push(t("s.mAddress") + ": " + val("address"));
+    lines.push(t("s.mMother") + ": " + val("mother-name"));
+    if (val("father-name")) lines.push(t("s.mFather") + ": " + val("father-name"));
+    lines.push(t("s.mPhone1") + ": " + val("phone1"));
+    if (val("phone2")) lines.push(t("s.mPhone2") + ": " + val("phone2"));
+    lines.push(t("s.mSubjects") + ": " + subjects.join(", "));
+    if (val("notes")) lines.push(t("s.mNotes") + ": " + val("notes"));
     lines.push("———————————————");
-    lines.push("_sipmineducation.lk වෙබ් අඩවිය හරහා යවන ලදී._");
+    lines.push(t("s.mFoot"));
     return lines.join("\n");
   }
 
@@ -204,24 +212,19 @@
         const input = $("#" + id);
         invalidItems.push({
           id,
-          label: fields[id].label,
+          label: t(fields[id].labelKey),
           message: fields[id].validate(input.value),
         });
       }
     });
 
     if (!validateSubjects()) {
-      invalidItems.push({
-        id: "subjects-grid",
-        label: "විෂයන්",
-        message: "විෂයන් එකක් හෝ කිහිපයක් තෝරන්න.",
-      });
+      invalidItems.push({ id: "subjects-grid", label: t("r.subjectsLabel"), message: t("e.subjects") });
     }
 
     showSummary(invalidItems);
     if (invalidItems.length > 0) return;
 
-    // Success — build message and show panel (input is preserved in the form)
     const message = buildMessage();
     const target = waTarget ? waTarget.value : (SITE.primaryWhatsApp || "");
     const waLink = `https://wa.me/${target}?text=${encodeURIComponent(message)}`;
@@ -233,7 +236,7 @@
 
     $("#success-panel").classList.add("visible");
     const live = $("#live-msg");
-    if (live) live.textContent = "ලියාපදිංචි තොරතුරු සාර්ථකව සකසන ලදී. WhatsApp බොත්තම ඔබා යවන්න.";
+    if (live) live.textContent = t("s.live1");
     const panel = $("#success-panel");
     panel.scrollIntoView({ behavior: "smooth", block: "start" });
     panel.focus();
@@ -245,17 +248,19 @@
     copyBtn.addEventListener("click", async () => {
       const details = $("#success-details");
       const text = details ? details.textContent : "";
+      const label = $("#copy-label");
       try {
         await navigator.clipboard.writeText(text);
         const live = $("#live-msg");
-        if (live) live.textContent = "විස්තර copy කරන ලදී.";
-        copyBtn.classList.add("copied");
-        const original = copyBtn.lastChild.textContent;
-        copyBtn.lastChild.textContent = " copy විය!";
-        setTimeout(() => { copyBtn.lastChild.textContent = original; }, 1600);
+        if (live) live.textContent = t("s.live2");
+        if (label) {
+          const original = label.textContent;
+          label.textContent = t("s.copied");
+          setTimeout(() => { label.textContent = original; }, 1600);
+        }
       } catch (_) {
         const live = $("#live-msg");
-        if (live) live.textContent = "copy කළ නොහැකි විය. විස්තර තෝරාගෙන copy කරන්න.";
+        if (live) live.textContent = t("s.live3");
       }
     });
   }

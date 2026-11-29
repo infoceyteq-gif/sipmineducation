@@ -1,6 +1,6 @@
 /* ============================================================
    සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය — main.js
-   Home page: render data, timetable filters, hero particles, nav
+   Home page: i18n, data render, timetable filters, particles, nav
    ============================================================ */
 
 (function () {
@@ -8,12 +8,22 @@
 
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const lang = () => getLang();
 
   /* ---------- Header shadow on scroll ---------- */
   const header = $("#site-header");
   const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 10);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  /* ---------- Language toggle ---------- */
+  const langToggle = $("#lang-toggle");
+  if (langToggle) {
+    langToggle.addEventListener("click", () => {
+      setLang(lang() === "si" ? "en" : "si");
+      location.reload();
+    });
+  }
 
   /* ---------- Mobile nav ---------- */
   const navToggle = $("#nav-toggle");
@@ -31,25 +41,41 @@
     });
   }
 
-  /* ---------- Fill brand data ---------- */
+  /* ---------- i18n static text ---------- */
+  applyI18n();
+
+  /* ---------- Brand data ---------- */
   const mottoEl = $("#hero-motto");
-  if (mottoEl && SITE.motto) mottoEl.textContent = SITE.motto;
+  if (mottoEl) mottoEl.textContent = SITE.motto[lang()];
   const yearEls = ["#year", "#badge-year"];
   yearEls.forEach((s) => { const el = $(s); if (el) el.textContent = String(SITE.year); });
+  const brandNames = $$("[data-brand-name]");
+  brandNames.forEach((el) => { el.textContent = SITE.name[lang()]; });
+
+  /* ---------- Levels (education level images) ---------- */
+  const levelsGrid = $("#levels-grid");
+  if (levelsGrid) {
+    levelsGrid.innerHTML = LEVELS.map((l) => `
+      <article class="card level-card reveal">
+        <div class="level-img"><img src="${l.img}" alt="${lang() === "si" ? l.si : l.en}" loading="lazy" /></div>
+        <h3>${lang() === "si" ? l.si : l.en}</h3>
+        <p>${lang() === "si" ? l.descSi : l.descEn}</p>
+      </article>`).join("");
+  }
 
   /* ---------- Subjects grid ---------- */
   const subjectsGrid = $("#subjects-grid");
   if (subjectsGrid) {
     subjectsGrid.innerHTML = SUBJECTS.map((s) => {
-      const teacher = TEACHERS.find((t) => t.subject === s.si);
+      const teacher = TEACHERS.find((x) => x.subjectEn === s.en);
       return `
         <article class="card subject-card reveal">
           <div class="ic"><svg aria-hidden="true"><use href="#i-${s.icon}"></use></svg></div>
-          <h3>${s.si}</h3>
-          <div class="en">${s.en}</div>
+          <h3>${lang() === "si" ? s.si : s.en}</h3>
+          <div class="en">${lang() === "si" ? s.en : s.si}</div>
           <div class="teacher-line">
             <svg width="17" height="17" aria-hidden="true"><use href="#i-users"></use></svg>
-            ${teacher ? teacher.name : "ගුරුමණ්ඩලය"}
+            ${t("subjects.by")}: ${teacher ? teacher.name : "—"}
           </div>
         </article>`;
     }).join("");
@@ -58,23 +84,28 @@
   /* ---------- Teachers grid ---------- */
   const teachersGrid = $("#teachers-grid");
   if (teachersGrid) {
-    teachersGrid.innerHTML = TEACHERS.map((t) => {
-      const initials = t.name.replace(/[^\u0D80-\u0DFFA-Za-z ]/g, "").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("");
-      return `
-        <article class="card teacher-card reveal">
-          <div class="head">
-            <div class="teacher-avatar" aria-hidden="true">${initials}</div>
-            <div>
-              <h3>${t.name}</h3>
-              <span class="subject-tag">${t.subject}</span>
-            </div>
+    teachersGrid.innerHTML = TEACHERS.map((tt) => `
+      <article class="card teacher-card reveal">
+        <div class="head">
+          <div class="teacher-avatar" aria-hidden="true">${initials(tt.name)}</div>
+          <div>
+            <h3>${tt.name}</h3>
+            <span class="subject-tag">${lang() === "si" ? tt.subject : tt.subjectEn}</span>
           </div>
-          <div class="avail">
-            <svg aria-hidden="true"><use href="#i-clock"></use></svg>
-            ලබා ගත හැකි දින: ${t.availability}
-          </div>
-        </article>`;
-    }).join("");
+        </div>
+        <div class="avail">
+          <svg aria-hidden="true"><use href="#i-clock"></use></svg>
+          ${t("teachers.avail")}: ${lang() === "si" ? tt.availability : tt.availabilityEn}
+        </div>
+        <a class="teacher-link" href="teacher.html?id=${tt.id}">
+          ${t("teachers.profile")}
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
+      </article>`).join("");
+  }
+
+  function initials(name) {
+    return name.replace(/[^\u0D80-\u0DFFA-Za-z ]/g, "").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("");
   }
 
   /* ---------- Timetable + filters ---------- */
@@ -84,6 +115,11 @@
   const ttCount = $("#tt-count");
   const chips = $$(".filter-chip");
   let activeGrade = "all";
+
+  const gradeLabel = (g) => {
+    const raw = lang() === "si" ? g : (g.gradeEn || g);
+    return raw;
+  };
 
   const matchesGrade = (row, grade) => {
     if (grade === "all") return true;
@@ -99,15 +135,21 @@
     });
   };
 
+  function gradeBadge(row) {
+    const raw = lang() === "si" ? row.grade : (row.gradeEn || row.grade);
+    if (raw === "සියල්ල" || raw === "All") return t("tt.gradeAll");
+    return raw.includes("–") ? tFmt("tt.gradeMany", { g: raw }) : tFmt("tt.gradeOne", { g: raw });
+  }
+
   function renderTimetable() {
     const rows = TIMETABLE.filter((r) => matchesGrade(r, activeGrade));
     if (ttBody) {
       ttBody.innerHTML = rows.map((r) => `
         <tr>
-          <td class="tt-day">${r.day}</td>
+          <td class="tt-day">${lang() === "si" ? r.day : r.dayEn}</td>
           <td class="tt-time">${r.time}</td>
-          <td>${r.subject}</td>
-          <td><span class="grade-badge">${r.grade === "සියල්ල" ? "සියලුම ශ්‍රේණි" : r.grade + " ශ්‍රේණිය"}</span></td>
+          <td>${lang() === "si" ? r.subject : r.subjectEn}</td>
+          <td><span class="grade-badge">${gradeBadge(r)}</span></td>
           <td>${r.teacher}</td>
         </tr>`).join("");
     }
@@ -115,15 +157,15 @@
       ttCards.innerHTML = rows.map((r) => `
         <div class="tt-card">
           <div class="t">
-            <span class="tt-day">${r.day}</span>
-            <span class="grade-badge">${r.grade === "සියල්ල" ? "සියලුම" : r.grade}</span>
+            <span class="tt-day">${lang() === "si" ? r.day : r.dayEn}</span>
+            <span class="grade-badge">${gradeBadge(r)}</span>
           </div>
-          <div class="sub">${r.subject}</div>
+          <div class="sub">${lang() === "si" ? r.subject : r.subjectEn}</div>
           <div class="meta">${r.time} · ${r.teacher}</div>
         </div>`).join("");
     }
     if (ttEmpty) ttEmpty.classList.toggle("visible", rows.length === 0);
-    if (ttCount) ttCount.textContent = `පෙන්වන පේළි: ${rows.length} / ${TIMETABLE.length}`;
+    if (ttCount) ttCount.textContent = `${t("tt.count")}: ${rows.length} / ${TIMETABLE.length}`;
   }
 
   chips.forEach((chip) => {
@@ -149,17 +191,17 @@
     contactList.innerHTML = SITE.phones.map((p) => `
       <div class="contact-item">
         <div class="ic ${p.wa ? "wa" : ""}">
-          <svg aria-hidden="true"><use href="#i-${p.label.includes("WhatsApp") ? "wa" : "phone"}"></use></svg>
+          <svg aria-hidden="true"><use href="#i-${p.label.en.includes("WhatsApp") ? "wa" : "phone"}"></use></svg>
         </div>
         <div>
           <div class="num">${p.number}</div>
-          <div class="lbl">${p.label}</div>
+          <div class="lbl">${p.label[lang()]}</div>
         </div>
         <div class="acts">
-          <a class="icon-btn" href="tel:${p.number.replace(/\s/g, "")}" aria-label="${p.number} ඇමතුම් අංකයට ඇමතුම් කරන්න">
+          <a class="icon-btn" href="tel:${p.number.replace(/\s/g, "")}" aria-label="${tFmt("contact.call", { n: p.number })}">
             <svg aria-hidden="true"><use href="#i-phone"></use></svg>
           </a>
-          <a class="icon-btn" href="https://wa.me/${p.wa}" target="_blank" rel="noopener" aria-label="${p.number} WhatsApp අංකයට WhatsApp පණිවිඩයක් යවන්න">
+          <a class="icon-btn" href="https://wa.me/${p.wa}" target="_blank" rel="noopener" aria-label="${tFmt("contact.wa", { n: p.number })}">
             <svg aria-hidden="true"><use href="#i-wa"></use></svg>
           </a>
         </div>
@@ -169,16 +211,16 @@
   const footerPhones = $("#footer-phones");
   if (footerPhones) {
     footerPhones.innerHTML = SITE.phones.map((p) => `
-      <li><a href="tel:${p.number.replace(/\s/g, "")}">${p.number} — ${p.label}</a></li>`).join("") +
-      `<li>${SITE.address}</li>`;
+      <li><a href="tel:${p.number.replace(/\s/g, "")}">${p.number} — ${p.label[lang()]}</a></li>`).join("") +
+      `<li>${SITE.address[lang()]}</li>`;
   }
 
   const addrText = $("#addr-text");
-  if (addrText) addrText.textContent = SITE.address;
+  if (addrText) addrText.textContent = SITE.address[lang()];
   const mapLink = $("#map-link");
   if (mapLink) {
     mapLink.href = "https://www.google.com/maps/search/?api=1&query=" +
-      encodeURIComponent(SITE.name + " " + SITE.address);
+      encodeURIComponent(SITE.name.en + " " + SITE.address.en);
   }
 
   /* ---------- Reveal on scroll ---------- */
@@ -241,7 +283,6 @@
 
     size(); make();
     if (reduceMotion) {
-      // static frame only — no animation
       for (const p of particles) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
