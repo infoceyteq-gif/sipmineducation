@@ -55,7 +55,7 @@ const I18N = {
 
     "teachers.eyebrow": "Our teachers",
     "teachers.title": "Teaching panel",
-    "teachers.sub": "Dedicated, experienced teachers for every subject — with their available days.",
+    "teachers.sub": "Meet the teachers for each subject.",
     "teachers.avail": "Available days",
     "teachers.profile": "View profile",
 
@@ -74,7 +74,7 @@ const I18N = {
     "tt.gradeMany": "Grades {g}",
 
     "cta.title": "Register your child for the 2026 new syllabus",
-    "cta.p": "Once the registration form is submitted, the details are sent directly to us via WhatsApp.",
+    "cta.p": "Fill in the registration form, then send your details to us on WhatsApp.",
     "cta.btn": "Go to the registration form",
 
     "contact.eyebrow": "Contact",
@@ -222,7 +222,7 @@ const I18N = {
 
     "teachers.eyebrow": "Our teachers",
     "teachers.title": "ගුරුමණ්ඩලය",
-    "teachers.sub": "එක් එක් විෂය සඳහා කැපවූ, පළපුරුදු ගුරුවරුන් සහ ඔවුන්ගේ ලබා ගත හැකි දින.",
+    "teachers.sub": "එක් එක් විෂය භාර ගුරුවරුන් හඳුනාගන්න.",
     "teachers.avail": "ලබා ගත හැකි දින",
     "teachers.profile": "Profile බලන්න",
 
@@ -241,7 +241,7 @@ const I18N = {
     "tt.gradeMany": "{g} ශ්‍රේණි",
 
     "cta.title": "ඔබේ දරුවා 2026 නව පාඩම් මාලාවට ලියාපදිංචි කරන්න",
-    "cta.p": "ලියාපදිංචි පෝරමය පිරවීමෙන් පසු විස්තර WhatsApp ඔස්සේ අප වෙත සෘජුවම ලැබේ.",
+    "cta.p": "ලියාපදිංචි පෝරමය පුරවා ඔබේ විස්තර WhatsApp හරහා අපට එවන්න.",
     "cta.btn": "ලියාපදිංචි පෝරමය වෙත",
 
     "contact.eyebrow": "Contact",
@@ -259,7 +259,7 @@ const I18N = {
 
     "r.back": "මුල් පිටුවට",
     "r.title": "ළමා ලියාපදිංචි පෝරමය",
-    "r.sub": "2026 නව පාඩම් මාලාව — Grade 6 සිට සාමාන්‍ය පෙළ දක්වා. තොරතුරු පිරවීමෙන් පසු “WhatsApp මගින් යවන්න” බොත්තම ඔබන්න — ඔබේ විස්තර සෘජුවම අප වෙත ලැබේ.",
+    "r.sub": "2026 නව පාඩම් මාලාව — Grade 6 සිට සාමාන්‍ය පෙළ දක්වා. තොරතුරු පිරවීමෙන් පසු “WhatsApp මගින් යවන්න” බොත්තම ඔබන්න — WhatsApp විවෘත වූ පසු පණිවිඩය යවන්න.",
     "r.errTitle": "පෝරමයේ දෝෂ කිහිපයක් ඇත",
     "r.secStudent": "ශිෂ්‍යයාගේ විස්තර",
     "r.secParent": "දෙමාපිය විස්තර සහ සම්බන්ධතා",

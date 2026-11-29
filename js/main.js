@@ -67,7 +67,7 @@
   const subjectsGrid = $("#subjects-grid");
   if (subjectsGrid) {
     subjectsGrid.innerHTML = SUBJECTS.map((s) => {
-      const teacher = TEACHERS.find((x) => x.subjectEn === s.en);
+      const teachers = TEACHERS.filter((x) => x.subjectEn === s.en).map((teacher) => teacher.name);
       return `
         <article class="card subject-card reveal">
           <div class="ic"><svg aria-hidden="true"><use href="#i-${s.icon}"></use></svg></div>
@@ -75,7 +75,7 @@
           <div class="en">${lang() === "si" ? s.en : s.si}</div>
           <div class="teacher-line">
             <svg width="17" height="17" aria-hidden="true"><use href="#i-users"></use></svg>
-            ${t("subjects.by")}: ${teacher ? teacher.name : "—"}
+            ${t("subjects.by")}: ${teachers.join(", ")}
           </div>
         </article>`;
     }).join("");
