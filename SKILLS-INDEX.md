@@ -44,10 +44,13 @@ integration, DESIGN.md token export) is still usable by hand.
 ### C. UI/UX Behaves (9) — the suite; entry point is `ui-ux`
 
 The suite speaks in behave keys (`table.noResults`, `field.invalid`) and token roles.
-Companion files referenced but **not in this repo yet**: `references/behave-catalog.md`,
-`references/masters.md`, `references/design-system-mapping.md`,
-`references/warn-but-recover.md`, `references/cognitive-walkthrough.md`, `examples/`.
-The behave tables embedded in the sub-skills are enough to apply the rules meanwhile.
+Companion files live in `skills/ui-ux/references/`: `behave-catalog.md` (all 90 behave keys),
+`masters.md` (Norman/Nielsen/Gestalt/UX-writing rules), `design-system-mapping.md` (template —
+copy into your design-system skill and fill in per design system),
+`cognitive-walkthrough.md` (walkthrough method). **Still missing:** `warn-but-recover.md`
+(referenced by `ui-ux-active` and `masters.md`) and the plugin's `examples/` audit config.
+Mapping check: the `behave-keys` blocks of `behave-catalog.md` and `design-system-mapping.md`
+currently match exactly (90 keys).
 
 | Skill | Use when | Next-work relevance |
 |---|---|---|
