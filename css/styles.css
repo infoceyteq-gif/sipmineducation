@@ -652,3 +652,71 @@ select:focus-visible, textarea:focus-visible, .filter-chip:focus-visible {
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Sipmin brand and responsive home layout */
+:root {
+  --bg: #fbf7f2;
+  --bg-2: #f8eee7;
+  --ink: #26171c;
+  --ink-2: #49343b;
+  --muted: #69545a;
+  --red: #c51d34;
+  --red-dark: #9d1128;
+  --line: #e8d9d6;
+}
+
+body { background: var(--bg); }
+.site-header, .site-header.scrolled { background: rgba(255, 250, 246, .96); }
+.hero { padding: calc(var(--header-h) + 44px) 0 50px; }
+.hero-panel {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 70px);
+  padding: clamp(24px, 5vw, 66px);
+  border: 1px solid #ebd9d4;
+  border-radius: 32px;
+  background: linear-gradient(130deg, #fffdfa 34%, #fae5e2 100%);
+}
+.hero-badge {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--red-dark);
+}
+.hero h1 { font-size: clamp(2.55rem, 5.4vw, 4.65rem); letter-spacing: -.045em; }
+html[lang="si"] .hero h1 { font-size: clamp(1.9rem, 4.1vw, 3.7rem); letter-spacing: normal; }
+.hero-lead { margin-top: 16px; }
+.hero-visual {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  margin: 0;
+  aspect-ratio: 1;
+  border-radius: 26px;
+  background: radial-gradient(circle, #a9223b, #39141e);
+}
+.hero-logo {
+  width: 75%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 18px 48px rgba(30, 5, 10, .38);
+}
+.hero-phone { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-weight: 700; }
+.hero-phone svg { width: 17px; height: 17px; color: var(--red); }
+.stats { margin-top: 0; }
+.stat, .card { border-color: var(--line); }
+.btn-primary { background: var(--red-dark); }
+.schedule-inquiry { margin-top: 4px; }
+[hidden] { display: none !important; }
+
+@media (max-width: 860px) {
+  .nav .lang-btn { display: inline-flex; }
+  .nav-links { visibility: hidden; }
+  .nav-links.open { visibility: visible; }
+}
+@media (max-width: 740px) {
+  .hero { padding-top: calc(var(--header-h) + 20px); }
+  .hero-panel { grid-template-columns: minmax(0, 1fr); }
+  .hero-visual { max-width: 440px; width: 100%; justify-self: center; }
+}

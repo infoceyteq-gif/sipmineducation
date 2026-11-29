@@ -74,7 +74,6 @@
           <h1>${teacher.name}</h1>
           <p class="profile-bio">${teacher.name} — ${bio}</p>
           <div class="profile-meta">
-            <span><svg width="18" height="18" aria-hidden="true"><use href="#i-clock"></use></svg> ${t("tp.avail")}: ${lang() === "si" ? teacher.availability : teacher.availabilityEn}</span>
             ${grades.length ? `<span><svg width="18" height="18" aria-hidden="true"><use href="#i-cap"></use></svg> ${t("tp.teaches")}: ${grades.map((g) => (lang() === "si" ? g : (g === "සියල්ල" ? "All" : g))).join(", ")}</span>` : ""}
           </div>
           <div class="profile-cta">

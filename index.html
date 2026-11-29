@@ -40,7 +40,7 @@
     <nav class="nav" aria-label="Main menu">
       <a class="brand" href="#top">
         <img src="assets/logo.png" alt="Sipmin Education Center logo" />
-        <span class="brand-name"><span data-brand-name>Sipmin Education Center</span><small>SIPMIN EDUCATION CENTER</small></span>
+        <span class="brand-name"><span data-brand-name>Sipmin Education Center</span></span>
       </a>
       <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" data-i18n-aria="nav.menu">
         <span></span><span></span><span></span>
@@ -61,47 +61,27 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-glow glow-1"></div>
-      <div class="hero-glow glow-2"></div>
-      <div class="hero-glow glow-3"></div>
-      <canvas id="hero-particles" aria-hidden="true"></canvas>
-
       <div class="container hero-panel">
         <div>
           <span class="hero-badge">
             <span class="dot"></span> <span data-i18n="hero.badge1">GRADE 6 – ORDINARY LEVEL</span>
             <span>·</span> <span id="badge-year">2026</span>
-            <span data-i18n="hero.badge2">· NEW 2026 SYLLABUS</span>
           </span>
-          <h1><span data-i18n="hero.h1a">A step towards</span><br /><span class="accent" data-i18n="hero.h1b">your child's bright future</span><br /><span data-i18n="hero.h1c">starts right here</span></h1>
-          <p class="motto"><span class="q">“</span><span id="hero-motto"></span></p>
+          <h1><span data-i18n="hero.h1a">Classes for</span><br /><span class="accent" data-i18n="hero.h1b">Grades 6–11</span></h1>
           <p class="hero-lead" data-i18n="hero.lead"></p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="register.html">
               <span data-i18n="hero.cta1">Register now</span>
               <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
             </a>
-            <a class="btn btn-ghost" href="#timetable">
-              <svg aria-hidden="true"><use href="#i-calendar"></use></svg>
-              <span data-i18n="hero.cta2">Class timetable</span>
+            <a class="btn btn-ghost" href="#subjects">
+              <span data-i18n="hero.cta2">Explore subjects</span>
             </a>
           </div>
-          <div class="hero-mini">
-            <div class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-cap"></use></svg></span> <span data-i18n="hero.mini1">Grades 6 – 11</span></div>
-            <div class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-users"></use></svg></span> <span data-i18n="hero.mini2">Experienced teachers</span></div>
-            <div class="item"><span class="ic"><svg aria-hidden="true"><use href="#i-phone"></use></svg></span> 0771 427773</div>
-          </div>
+          <a class="hero-phone" href="tel:0728553376"><svg aria-hidden="true"><use href="#i-phone"></use></svg> 0728 553376</a>
         </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <div class="hv-card hv-logo"><img src="assets/logo.png" alt="" /></div>
-          <div class="hv-card hv-note"><img src="assets/hero-flyer.jpg" alt="" /></div>
-          <div class="hv-card hv-tt">
-            <div class="title" data-i18n="hero.ttTitle">Upcoming classes</div>
-            <div class="row"><b>Mathematics</b> <span class="tag">Grade 11</span></div>
-            <div class="row"><b>Science</b> <span class="tag">Grade 10</span></div>
-            <div class="row"><b>English</b> <span class="tag">Grade 9</span></div>
-          </div>
+        <div class="hero-visual">
+          <img class="hero-logo" src="assets/logo.png" width="512" height="512" alt="Sipmin Education Center logo" />
         </div>
       </div>
     </section>
@@ -125,7 +105,6 @@
           <p data-i18n="about.p1"></p>
           <ul class="check-list">
             <li><span class="ck"><svg aria-hidden="true"><use href="#i-check"></use></svg></span> <span data-i18n="about.c1"></span></li>
-            <li><span class="ck"><svg aria-hidden="true"><use href="#i-check"></use></svg></span> <span data-i18n="about.c2"></span></li>
             <li><span class="ck"><svg aria-hidden="true"><use href="#i-check"></use></svg></span> <span data-i18n="about.c3"></span></li>
             <li><span class="ck"><svg aria-hidden="true"><use href="#i-check"></use></svg></span> <span data-i18n="about.c4"></span></li>
           </ul>
@@ -184,7 +163,7 @@
           <p class="section-sub" data-i18n="tt.sub"></p>
         </div>
 
-        <div class="tt-toolbar reveal" role="group" aria-label="Filter by grade">
+        <div class="tt-toolbar reveal" hidden role="group" aria-label="Filter by grade">
           <button class="filter-chip" data-grade="all" aria-pressed="true" data-i18n="tt.all">All grades</button>
           <button class="filter-chip" data-grade="6" aria-pressed="false">6</button>
           <button class="filter-chip" data-grade="7" aria-pressed="false">7</button>
@@ -195,7 +174,7 @@
           <p class="tt-count" id="tt-count" aria-live="polite"></p>
         </div>
 
-        <div class="tt-table-wrap reveal">
+        <div class="tt-table-wrap reveal" hidden>
           <table class="tt-table">
             <thead>
               <tr>
@@ -212,7 +191,7 @@
             <button class="btn btn-ghost" id="tt-reset" data-i18n="tt.reset">Clear filter</button>
           </div>
         </div>
-        <p class="section-sub reveal" style="margin-top:14px" data-i18n="tt.note"></p>
+        <a class="btn btn-wa schedule-inquiry" href="https://wa.me/94771427773">WhatsApp · 0771 427773</a>
       </div>
     </section>
 
@@ -279,6 +258,7 @@
             <li><a href="#teachers" data-i18n="nav.teachers">Teachers</a></li>
             <li><a href="#timetable" data-i18n="nav.timetable">Timetable</a></li>
             <li><a href="register.html" data-i18n="nav.register">Register</a></li>
+            <li><a href="https://github.com/infoceyteq-gif/sipmineducation">GitHub repository</a></li>
           </ul>
         </div>
         <div>

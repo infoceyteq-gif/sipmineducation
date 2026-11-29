@@ -93,10 +93,6 @@
             <span class="subject-tag">${lang() === "si" ? tt.subject : tt.subjectEn}</span>
           </div>
         </div>
-        <div class="avail">
-          <svg aria-hidden="true"><use href="#i-clock"></use></svg>
-          ${t("teachers.avail")}: ${lang() === "si" ? tt.availability : tt.availabilityEn}
-        </div>
         <a class="teacher-link" href="teacher.html?id=${tt.id}">
           ${t("teachers.profile")}
           <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"></use></svg>
@@ -183,7 +179,11 @@
       renderTimetable();
     });
   }
-  if (ttBody || ttCards) renderTimetable();
+  if (TIMETABLE.length) {
+    $(".tt-toolbar").hidden = false;
+    $(".tt-table-wrap").hidden = false;
+    renderTimetable();
+  }
 
   /* ---------- Contact list + footer phones ---------- */
   const contactList = $("#contact-list");
@@ -201,9 +201,9 @@
           <a class="icon-btn" href="tel:${p.number.replace(/\s/g, "")}" aria-label="${tFmt("contact.call", { n: p.number })}">
             <svg aria-hidden="true"><use href="#i-phone"></use></svg>
           </a>
-          <a class="icon-btn" href="https://wa.me/${p.wa}" target="_blank" rel="noopener" aria-label="${tFmt("contact.wa", { n: p.number })}">
+          ${p.wa ? `<a class="icon-btn" href="https://wa.me/${p.wa}" target="_blank" rel="noopener" aria-label="${tFmt("contact.wa", { n: p.number })}">
             <svg aria-hidden="true"><use href="#i-wa"></use></svg>
-          </a>
+          </a>` : ""}
         </div>
       </div>`).join("");
   }

@@ -10,16 +10,16 @@ const SITE = {
   name: { si: "සිප්මින් අධ්‍යාපන මධ්‍යස්ථානය", en: "Sipmin Education Center" },
   nameShort: { si: "සිප්මින්", en: "Sipmin" },
   motto: {
-    si: "සතුට සිතට සොඳින් ගෙන යාමට සැම විටම සැරසේවා",
-    en: "May you always be blessed to bring happiness to every mind",
+    si: "නැණ ගුණ සපිරි දරු පරපුරක් උදෙසා",
+    en: "For a generation of knowledgeable and kind children",
   },
   year: 2026,
   grades: [6, 7, 8, 9, 10, 11],
-  address: { si: "කලඹුරාව, පිලිමතලාව", en: "Kalamburawa, Pilimathalawa" },
+  address: { si: "නුවර පාර, පිළිමතලාව", en: "Kandy Road, Pilimathalawa" },
   // ලියාපදිංචි තොරතුරු WhatsApp මගින් යවන ප්‍රධාන අංකය (රට කේතය සමඟ)
   primaryWhatsApp: "94771427773",
   phones: [
-    { number: "0728 553376", wa: "94728553376", label: { si: "ඇමතුම් / Facebook", en: "Calls / Facebook" } },
+    { number: "0728 553376", label: { si: "ඇමතුම්", en: "Calls" } },
     { number: "0771 427773", wa: "94771427773", label: { si: "WhatsApp", en: "WhatsApp" } },
     { number: "0779 104413", wa: "94779104413", label: { si: "WhatsApp", en: "WhatsApp" } },
   ],
@@ -40,16 +40,16 @@ const SUBJECTS = [
    හැම ගුරුවරයෙකුටම වෙනම profile පිටුවක් ඇත (teacher.html?id=N).
    නම් සහ ලබා ගත හැකි දින මෙතන සකසන්න. */
 const TEACHERS = [
-  { id: 1, name: "නිරෝෂා රුවන්මැල්", subject: "විද්‍යාව", subjectEn: "Science", availability: "සෙනසුරාදා · ඉරිදා · සිකුරාදා", availabilityEn: "Saturday · Sunday · Friday" },
-  { id: 2, name: "නුවන් තත්ත්මින්ද", subject: "ඉංග්‍රීසි", subjectEn: "English", availability: "සෙනසුරාදා · සිකුරාදා", availabilityEn: "Saturday · Friday" },
-  { id: 3, name: "දිලීප් වීරක්කොන්", subject: "ඉංග්‍රීසි", subjectEn: "English", availability: "ඉරිදා", availabilityEn: "Sunday" },
-  { id: 4, name: "ශානිකා රුක්ෂිණී", subject: "ඉංග්‍රීසි", subjectEn: "English", availability: "ඉරිදා · සිකුරාදා", availabilityEn: "Sunday · Friday" },
-  { id: 5, name: "මැදවත්නේ", subject: "ව්‍යාපාරික හා ගිණුම්කරණ අධ්‍යයන", subjectEn: "Business & Accounting Studies", availability: "ඉරිදා", availabilityEn: "Sunday" },
-  { id: 6, name: "හරුණු පලිගේනිකිරි", subject: "ගණිතය", subjectEn: "Mathematics", availability: "සෙනසුරාදා · ඉරිදා · බදාදා", availabilityEn: "Saturday · Sunday · Wednesday" },
-  { id: 7, name: "හරුණ සංඝමිත්", subject: "ගණිතය", subjectEn: "Mathematics", availability: "සෙනසුරාදා · ඉරිදා · බදාදා", availabilityEn: "Saturday · Sunday · Wednesday" },
-  { id: 8, name: "දිල්ෂාන් වීරබණ්ඩාර", subject: "ඉතිහාසය", subjectEn: "History", availability: "සෙනසුරාදා", availabilityEn: "Saturday" },
-  { id: 9, name: "දේව් දිල්", subject: "නර්තනය", subjectEn: "Dancing", availability: "ඉරිදා", availabilityEn: "Sunday" },
-  { id: 10, name: "උත්පල සෙ. පෙරේරා", subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය", subjectEn: "Information & Comm. Technology", availability: "සෙනසුරාදා", availabilityEn: "Saturday" },
+  { id: 1, name: "වරුණ රත්නායක", subject: "විද්‍යාව", subjectEn: "Science" },
+  { id: 2, name: "කැලුම් ජයවර්ධන", subject: "ඉංග්‍රීසි", subjectEn: "English" },
+  { id: 3, name: "බුද්ධිකා වීරසිංහ", subject: "ඉංග්‍රීසි", subjectEn: "English" },
+  { id: 4, name: "හේමන්ත රණසිංහ", subject: "ඉංග්‍රීසි", subjectEn: "English" },
+  { id: 5, name: "ගයාන් බණ්ඩාර", subject: "ව්‍යාපාරික හා ගිණුම්කරණ අධ්‍යයන", subjectEn: "Business & Accounting Studies" },
+  { id: 6, name: "තරිඳු කටුගම්පිටිය", subject: "ගණිතය", subjectEn: "Mathematics" },
+  { id: 7, name: "නාලක අත්තනායක", subject: "ගණිතය", subjectEn: "Mathematics" },
+  { id: 8, name: "ශෂින් වික්‍රමරත්න", subject: "ඉතිහාසය", subjectEn: "History" },
+  { id: 9, name: "උවිඳු ශ්‍රී", subject: "නර්තනය", subjectEn: "Dancing" },
+  { id: 10, name: "ඉසුරු කේ. ප්‍රේමසිංහ", subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය", subjectEn: "Information & Comm. Technology" },
 ];
 
 /* ---------------- අධ්‍යාපන මට්ටම් (Education levels) ---------------- */
@@ -70,36 +70,12 @@ const LEVELS = [
   },
   {
     img: "assets/level-senior.jpg",
-    si: "උසස් පෙළ අදියර — 10 – 11 ශ්‍රේණි",
+    si: "සාමාන්‍ය පෙළ අදියර — 10 – 11 ශ්‍රේණි",
     en: "O/L Stage — Grades 10 – 11",
-    descSi: "උසස් පෙළ විභාගය ඉලක්ක කරගත් පුළුල් පුනරීක්ෂණ සහ පුහුණුව.",
+    descSi: "සාමාන්‍ය පෙළ විභාගය ඉලක්ක කරගත් පුළුල් පුනරීක්ෂණ සහ පුහුණුව.",
     descEn: "Comprehensive revision and practice targeted at the O/L examination.",
   },
 ];
 
-/* ---------------- පන්ති කාලසටහන (Timetable) ----------------
-   මෙහි ඇති වේලාවන් ආදර්ශනීයයි — නියම වේලාවන්ට අනුව සකසන්න. */
-const TIMETABLE = [
-  { day: "සෙනසුරාදා", dayEn: "Saturday", time: "07:30 – 10:30", subject: "ගණිතය", subjectEn: "Mathematics", grade: "11", teacher: "හරුණ සංඝමිත්" },
-  { day: "සෙනසුරාදා", dayEn: "Saturday", time: "08:00 – 10:00", subject: "විද්‍යාව", subjectEn: "Science", grade: "11", teacher: "නිරෝෂා රුවන්මැල්" },
-  { day: "සෙනසුරාදා", dayEn: "Saturday", time: "08:00 – 10:00", subject: "ගණිතය", subjectEn: "Mathematics", grade: "10", teacher: "හරුණු පලිගේනිකිරි" },
-  { day: "සෙනසුරාදා", dayEn: "Saturday", time: "10:30 – 12:30", subject: "ඉංග්‍රීසි", subjectEn: "English", grade: "11", teacher: "නුවන් තත්ත්මින්ද" },
-  { day: "සෙනසුරාදා", dayEn: "Saturday", time: "10:30 – 12:30", subject: "විද්‍යාව", subjectEn: "Science", grade: "10", teacher: "නිරෝෂා රුවන්මැල්" },
-  { day: "සෙනසුරාදා", dayEn: "Saturday", time: "13:30 – 15:30", subject: "ඉතිහාසය", subjectEn: "History", grade: "11", teacher: "දිල්ෂාන් වීරබණ්ඩාර" },
-  { day: "සෙනසුරාදා", dayEn: "Saturday", time: "15:30 – 17:30", subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය", subjectEn: "Information & Comm. Technology", grade: "10 – 11", teacher: "උත්පල සෙ. පෙරේරා" },
-
-  { day: "ඉරිදා", dayEn: "Sunday", time: "07:30 – 09:30", subject: "ගණිතය", subjectEn: "Mathematics", grade: "9", teacher: "හරුණ සංඝමිත්" },
-  { day: "ඉරිදා", dayEn: "Sunday", time: "07:30 – 09:30", subject: "ඉංග්‍රීසි", subjectEn: "English", grade: "8", teacher: "ශානිකා රුක්ෂිණී" },
-  { day: "ඉරිදා", dayEn: "Sunday", time: "08:00 – 10:00", subject: "විද්‍යාව", subjectEn: "Science", grade: "9", teacher: "නිරෝෂා රුවන්මැල්" },
-  { day: "ඉරිදා", dayEn: "Sunday", time: "09:30 – 11:30", subject: "ඉංග්‍රීසි", subjectEn: "English", grade: "9", teacher: "දිලීප් වීරක්කොන්" },
-  { day: "ඉරිදා", dayEn: "Sunday", time: "09:30 – 11:30", subject: "ගණිතය", subjectEn: "Mathematics", grade: "8", teacher: "හරුණු පලිගේනිකිරි" },
-  { day: "ඉරිදා", dayEn: "Sunday", time: "13:00 – 15:00", subject: "ව්‍යාපාරික හා ගිණුම්කරණ අධ්‍යයන", subjectEn: "Business & Accounting Studies", grade: "10 – 11", teacher: "මැදවත්නේ" },
-  { day: "ඉරිදා", dayEn: "Sunday", time: "15:00 – 17:00", subject: "නර්තනය", subjectEn: "Dancing", grade: "සියල්ල", gradeEn: "All", teacher: "දේව් දිල්" },
-
-  { day: "බදාදා", dayEn: "Wednesday", time: "15:00 – 17:00", subject: "ගණිතය", subjectEn: "Mathematics", grade: "6", teacher: "හරුණු පලිගේනිකිරි" },
-  { day: "බදාදා", dayEn: "Wednesday", time: "17:00 – 19:00", subject: "ගණිතය", subjectEn: "Mathematics", grade: "7", teacher: "හරුණ සංඝමිත්" },
-
-  { day: "සිකුරාදා", dayEn: "Friday", time: "15:00 – 17:00", subject: "ඉංග්‍රීසි", subjectEn: "English", grade: "6", teacher: "ශානිකා රුක්ෂිණී" },
-  { day: "සිකුරාදා", dayEn: "Friday", time: "15:00 – 17:00", subject: "විද්‍යාව", subjectEn: "Science", grade: "6 – 7", teacher: "නිරෝෂා රුවන්මැල්" },
-  { day: "සිකුරාදා", dayEn: "Friday", time: "17:00 – 19:00", subject: "ඉංග්‍රීසි", subjectEn: "English", grade: "7", teacher: "නුවන් තත්ත්මින්ද" },
-];
+/* Add confirmed class times here when supplied by the center. */
+const TIMETABLE = [];
